@@ -1,0 +1,351 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy New Year 2026</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/5.0.0/normalize.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css?family=Montserrat:700|Pacifico');
+
+    *,
+    *:after,
+    *:before {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      transition: all 100ms ease-in;
+    }
+
+    html, body {
+      background: #222048;
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    /* --- Main Text & Transition --- */
+    .feliz {
+      width: 100%;
+      font-family: cursive;
+      font-size: 100px;
+      font-weight: 700;
+      color: #f48fb1;
+      text-align: center;
+      position: absolute;
+      top: 50%;
+      opacity: 0;
+      /* Adjusted Z-index to ensure it's above fireworks */
+      z-index: 10; 
+      -webkit-animation: vem_feliz 2s ease-in-out 7s forwards;
+      animation: vem_feliz 2s ease-in-out 7s forwards;
+    }
+
+    .ano_novo {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      padding: 200px 100px 0px 0px;
+      z-index: 5;
+    }
+
+    .ano_novo>span {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 175px;
+      font-weight: 700;
+      color: #7a8fe8;
+    }
+
+    span.num {
+      margin-right: 50px;
+    }
+
+    span.seis {
+      position: absolute;
+      top: 50%;
+      right: 50%;
+      margin-right: -200px;
+      -webkit-animation: vai_2016 5s ease-in-out 5s forwards;
+      animation: vai_2016 5s ease-in-out 5s forwards;
+    }
+
+    span.sete {
+      position: absolute;
+      right: 0%;
+      margin-right: -200px;
+      -webkit-animation: vem_2017 6s ease-in-out forwards;
+      animation: vem_2017 6s ease-in-out forwards;
+    }
+
+    span.sete:before {
+      content: '';
+      width: 0px;
+      height: 4px;
+      display: block;
+      border-radius: 3px;
+      background: #7a8fe8;
+      transform: rotate(0deg);
+      transform-origin: left top;
+      position: absolute;
+      top: 55px;
+      left: 30px;
+      z-index: -1;
+      -webkit-animation: entrega_balao 1s ease-in-out 4s;
+      animation: entrega_balao 1s ease-in-out 4s;
+    }
+
+    /* --- Balloon --- */
+    .balao {
+      width: 100px;
+      height: 100px;
+      display: block;
+      background: #e8d57a;
+      border-radius: 50%;
+      position: absolute;
+      top: 50%;
+      margin-top: -165px;
+      right: 0%;
+      margin-right: -200px;
+      -webkit-animation: vem_e_vai_balao 10s ease-in-out forwards;
+      animation: vem_e_vai_balao 10s ease-in-out forwards;
+    }
+
+    .balao:before {
+      content: '';
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 0 10px 20px 10px;
+      border-color: transparent transparent #b19b32 transparent;
+      position: absolute;
+      left: 50%;
+      margin-left: -10px;
+      bottom: -10px;
+      z-index: -1;
+    }
+
+    .balao:after {
+      content: '';
+      width: 4px;
+      height: 100px;
+      display: block;
+      background: #fff;
+      border-radius: 0px 0px 3px 3px;
+      position: absolute;
+      left: 50%;
+      margin-left: -2px;
+      bottom: -110px;
+    }
+
+    /* --- Continuous Colorful Fireworks --- */
+    .fogos {
+      width: 100%;
+      height: 100%;
+      display: block;
+      position: absolute;
+      top: 0;
+      left: 0;
+      overflow: hidden;
+      z-index: 1; /* Behind text */
+    }
+
+    .fogos>div {
+      border: 2px solid #fff;
+      position: absolute;
+      opacity: 0;
+      /* Changed for continuous loop: 4s duration, infinite loop */
+      -webkit-animation: solta_fogos 4s ease-in-out infinite;
+      animation: solta_fogos 4s ease-in-out infinite;
+    }
+
+    /* Positioning and Staggered Delays for continuous effect */
+    .fogos>div.f1 { left: 20%; top: 40%; animation-delay: 0s; }
+    .fogos>div.f2 { left: 15%; top: 70%; animation-delay: 1.5s; }
+    .fogos>div.f3 { right: 20%; top: 40%; animation-delay: 2.5s; }
+    .fogos>div.f4 { right: 15%; top: 70%; animation-delay: 3.5s; }
+
+    .fogos>div span {
+      width: 6px;
+      height: 6px;
+      display: block;
+      position: absolute;
+      top: 0;
+      left: 0;
+      opacity: 0;
+      /* Changed for continuous loop, matching parent duration */
+      -webkit-animation: estoura_fogos 4s ease-in-out infinite;
+      animation: estoura_fogos 4s ease-in-out infinite;
+    }
+    
+    /* Match delays of parent containers so explosions happen synchronized */
+    .fogos>div.f1 span { animation-delay: 0s; }
+    .fogos>div.f2 span { animation-delay: 1.5s; }
+    .fogos>div.f3 span { animation-delay: 2.5s; }
+    .fogos>div.f4 span { animation-delay: 3.5s; }
+
+    /* Firework Rotation setup */
+    .fogos>div span:nth-child(1) { transform: rotate(0deg); }
+    .fogos>div span:nth-child(2) { transform: rotate(120deg); }
+    .fogos>div span:nth-child(3) { transform: rotate(240deg); }
+
+    /* --- Adding Colors to Fireworks --- */
+    /* Default (Yellow - f4) */
+    .fogos>div span:before, .fogos>div span:after {
+      content: ''; width: 2px; height: 50px; display: block;
+      background: #f5cc06; position: absolute; left: 2px;
+    }
+    /* Red/Orange (f1) */
+    .fogos>div.f1 span:before, .fogos>div.f1 span:after { background: #ff4422; }
+    /* Cyan (f2) */
+    .fogos>div.f2 span:before, .fogos>div.f2 span:after { background: #00ffe5; }
+    /* Green (f3) */
+    .fogos>div.f3 span:before, .fogos>div.f3 span:after { background: #51ff00; }
+
+    /* Positioning the spark lines */
+    .fogos>div span:before { top: -60px; }
+    .fogos>div span:after { bottom: -60px; }
+
+    /* The white dots at the end of sparks */
+    .fogos>div span i:before, .fogos>div span i:after {
+      content: ''; width: 3px; height: 3px; display: block;
+      border-radius: 50%; background: #fff; position: absolute; top: -15px;
+    }
+    .fogos>div span i:before { left: 10px; }
+    .fogos>div span i:after { right: 10px; }
+
+    /* --- Corner Tag --- */
+    .watermark {
+        position: fixed;
+        bottom: 15px;
+        right: 20px;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        color: rgba(255, 255, 255, 0.4); /* Subtle white transparent */
+        z-index: 100;
+        letter-spacing: 1px;
+        pointer-events: none; /* Ensures it doesn't interfere with clicks */
+    }
+
+
+    /* --- Keyframes (Updated for continuous looping) --- */
+
+    /* Launching rocket - Modified to fade out at end for looping */
+    @-webkit-keyframes solta_fogos {
+      0% { margin-top: 100%; opacity: 0; width: 2px; height: 30px; border-radius: 50%; }
+      50% { margin-top: 0%; opacity: 1; width: 2px; height: 30px; border-radius: 50%; }
+      60% { margin-top: 0px; opacity: 1; width: 10px; height: 10px; border-radius: 50%; transform: scale(0.2); }
+      80% { opacity: 1; width: 10px; height: 10px; border-radius: 50%; transform: scale(1); }
+      100% { opacity: 0; width: 10px; height: 10px; border-radius: 50%; transform: scale(1.2); margin-top: 0px;} /* Fade out */
+    }
+    @keyframes solta_fogos {
+      0% { margin-top: 100%; opacity: 0; width: 2px; height: 30px; border-radius: 50%; }
+      50% { margin-top: 0%; opacity: 1; width: 2px; height: 30px; border-radius: 50%; }
+      60% { margin-top: 0px; opacity: 1; width: 10px; height: 10px; border-radius: 50%; transform: scale(0.2); }
+      80% { opacity: 1; width: 10px; height: 10px; border-radius: 50%; transform: scale(1); }
+      100% { opacity: 0; width: 10px; height: 10px; border-radius: 50%; transform: scale(1.2); margin-top: 0px;} /* Fade out */
+    }
+
+    /* Explosion burst - Modified to hide and reappear for looping */
+    @-webkit-keyframes estoura_fogos {
+      0%, 50% { opacity: 0; } /* Wait for rocket to go up */
+      60%, 80% { opacity: 1; } /* Explode */
+      100% { opacity: 0; } /* Fade out */
+    }
+    @keyframes estoura_fogos {
+      0%, 50% { opacity: 0; }
+      60%, 80% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    /* --- Original Keyframes for Text/Balloon (Unchanged) --- */
+    @-webkit-keyframes vem_2017 {
+      0% { right: 0%; }
+      66.6666% { right: 50%; margin-right: -300px; }
+      90% { right: 50%; margin-right: -300px; }
+      100% { right: 50%; }
+    }
+    @keyframes vem_2017 {
+      0% { right: 0%; }
+      66.6666% { right: 50%; margin-right: -300px; }
+      90% { right: 50%; margin-right: -300px; }
+      100% { right: 50%; }
+    }
+    @-webkit-keyframes vem_e_vai_balao {
+      0% { right: 0%; }
+      40% { right: 50%; margin-right: -300px; }
+      50% { right: 50%; margin-right: -200px; top: 50%; }
+      100% { top: -100%; right: 50%; }
+    }
+    @keyframes vem_e_vai_balao {
+      0% { right: 0%; }
+      40% { right: 50%; margin-right: -300px; }
+      50% { right: 50%; margin-right: -200px; top: 50%; }
+      100% { top: -100%; right: 50%; }
+    }
+    @-webkit-keyframes entrega_balao {
+      0% { transform: rotate(-30deg); width: 40px; }
+      100% { transform: rotate(-150deg); width: 70px; }
+    }
+    @keyframes entrega_balao {
+      0% { transform: rotate(-30deg); width: 40px; }
+      100% { transform: rotate(-150deg); width: 70px; }
+    }
+    @-webkit-keyframes vai_2016 {
+      0% { top: 50%; }
+      100% { top: -100%; }
+    }
+    @keyframes vai_2016 {
+      0% { top: 50%; }
+      100% { top: -100%; }
+    }
+    @-webkit-keyframes vem_feliz {
+      0% { margin-top: 0px; opacity: 0; }
+      100% { margin-top: -200px; opacity: 1; }
+    }
+    @keyframes vem_feliz {
+      0% { margin-top: 0px; opacity: 0; }
+      100% { margin-top: -200px; opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="feliz">Happy New Year</div>
+  <div class="ano_novo">
+    <span class="num">202</span>
+    <span class="seis">5</span>
+    <span class="sete">6</span>
+    <div class="balao"></div>
+  </div>
+  <div class="fogos">
+    <div class="f1">
+      <span><i></i></span>
+      <span><i></i></span>
+      <span><i></i></span>
+    </div>
+    <div class="f2">
+      <span><i></i></span>
+      <span><i></i></span>
+      <span><i></i></span>
+    </div>
+    <div class="f3">
+      <span><i></i></span>
+      <span><i></i></span>
+      <span><i></i></span>
+    </div>
+    <div class="f4">
+      <span><i></i></span>
+      <span><i></i></span>
+      <span><i></i></span>
+    </div>
+  </div>
+  <div class="watermark">gugumugu</div>
+</body>
+</html>
